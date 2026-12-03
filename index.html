@@ -20,7 +20,7 @@
     aligned to the ground truth (Sim(3) or SE(3)) through its camera poses before the metric depths are placed. The alignment is fitted on the whole trajectory (as for ATE) or, with <b>Fitted on: Start</b>, on its first part only
     (the shortest start with at least 100 m of ground-truth path that includes a turn; its length differs per method and
     is shown on the map), so that drift can show as a gap from the ground truth that grows towards the end. Maps show
-    the thermal image gray; colours mark the methods' trajectories and cameras. <b>One view</b> draws the ticked
+    the thermal image gray; colours mark the methods' trajectories and keyframes. <b>One view</b> draws the ticked
     trajectories together over one method's map (click a method in the legend to show its map). <b>Compare two maps</b>
     shows one map left and another right of a divider you can drag, with both trajectories. <b>Side by side</b> gives each
     method its own panel. All views share one camera.
@@ -61,7 +61,7 @@
         <div class="mx-checks">
           <label><input type="checkbox" id="mx-traj" checked> Trajectories</label>
           <label><input type="checkbox" id="mx-gt" checked> Ground truth</label>
-          <label><input type="checkbox" id="mx-cams"> Cameras</label>
+          <label><input type="checkbox" id="mx-cams"> Keyframes</label>
         </div></div>
     </div>
     <fieldset class="mx-methods"><legend>Methods</legend><div id="mx-methods"></div></fieldset>
@@ -74,6 +74,8 @@
     </div>
     <div class="mx-legend" id="mx-legend"></div>
     <p class="mx-help">Drag: rotate · Right-drag / Shift-drag: pan · Wheel: zoom (any panel moves all panels) ·
+      <i>Keyframes</i>: for Proposed and Proposed w/o pose correction, their keyframes, about one every 40 m along the
+      trajectory; for the other methods, which output a pose for every frame, the camera pose at the same spacing ·
       Legend (One view and Compare two maps): click a method to show its map (in Compare two maps: on the right), point
       at it to bring its trajectory forward (the others dim) · Divider: drag, or arrow keys when focused ·
       <i>partial output</i>: the method's output does not cover the whole sequence; its longest continuous part is shown
