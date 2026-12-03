@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Map Explorer</title>
+<link rel="stylesheet" href="explorer.css">
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+             "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="explorer.js"></script>
+</head>
+<body>
+<section class="card" id="map-explorer">
+  <h2 id="mx-title">Interactive Map Explorer</h2>
+  <p class="intro">
+    Point-cloud maps of the MS2 evaluation sequences. All maps draw on the same candidate frames, pixels and depths and
+    differ in the camera poses; each map uses the candidate frames for which that method has a pose. Every estimate is
+    aligned to the ground truth (Sim(3) or SE(3)) through its camera poses before the metric depths are placed. The alignment is fitted on the whole trajectory (as for ATE) or, with <b>Fitted on: Start</b>, on its first part only
+    (the shortest start with at least 100 m of ground-truth path that includes a turn; its length differs per method and
+    is shown on the map), so that drift can show as a gap from the ground truth that grows towards the end. Maps show
+    the thermal image gray; colours mark the methods' trajectories and cameras. <b>One view</b> draws the ticked
+    trajectories together over one method's map (click a method in the legend to show its map). <b>Compare two maps</b>
+    shows one map left and another right of a divider you can drag, with both trajectories. <b>Side by side</b> gives each
+    method its own panel. All views share one camera.
+  </p>
+  <div id="mx">
+    <div class="mx-bar">
+      <div class="mx-field"><label for="mx-seq">Sequence</label><select id="mx-seq"></select></div>
+      <div class="mx-field"><span>Layout</span>
+        <div class="mx-seg" role="group" aria-label="Layout">
+          <button type="button" class="mx-btn" data-mode="overlay" aria-pressed="true">One view</button>
+          <button type="button" class="mx-btn" data-mode="wipe" aria-pressed="false">Compare two maps</button>
+          <button type="button" class="mx-btn" data-mode="grid" aria-pressed="false">Side by side</button>
+        </div></div>
+      <div class="mx-field" id="mx-mapfield"><label for="mx-map">Map</label><select id="mx-map"></select></div>
+      <div class="mx-field" id="mx-leftfield" hidden><label for="mx-left">Left map</label><select id="mx-left"></select></div>
+      <div class="mx-field" id="mx-rightfield" hidden><label for="mx-right">Right map</label><select id="mx-right"></select></div>
+      <div class="mx-field"><span>Alignment to ground truth</span>
+        <div class="mx-seg" role="group" aria-label="Alignment to ground truth">
+          <button type="button" class="mx-btn" data-align="sim3" aria-pressed="true">Sim(3)</button>
+          <button type="button" class="mx-btn" data-align="se3" aria-pressed="false">SE(3) (unscaled)</button>
+        </div></div>
+      <div class="mx-field" id="mx-fitfield" hidden><span>Fitted on</span>
+        <div class="mx-seg" role="group" aria-label="Part of the trajectory the alignment is fitted on">
+          <button type="button" class="mx-btn" data-fit="whole" aria-pressed="true">Whole trajectory</button>
+          <button type="button" class="mx-btn" data-fit="start" aria-pressed="false" id="mx-fitstart">Start</button>
+        </div></div>
+      <div class="mx-field"><span>View</span>
+        <div class="mx-row">
+          <button type="button" class="mx-btn" id="mx-reset">Reset</button>
+          <button type="button" class="mx-btn" id="mx-top">Top view</button>
+          <button type="button" class="mx-btn" id="mx-fit">Fit</button>
+        </div></div>
+      <div class="mx-field"><label for="mx-size">Point size</label>
+        <input type="range" id="mx-size" min="0.5" max="5" step="0.25" value="1.5"></div>
+      <div class="mx-field"><label for="mx-bright">Map brightness</label>
+        <input type="range" id="mx-bright" min="0.3" max="1" step="0.05" value="0.8"></div>
+      <div class="mx-field"><span>Show</span>
+        <div class="mx-checks">
+          <label><input type="checkbox" id="mx-traj" checked> Trajectories</label>
+          <label><input type="checkbox" id="mx-gt" checked> Ground truth</label>
+          <label><input type="checkbox" id="mx-cams"> Cameras</label>
+        </div></div>
+    </div>
+    <fieldset class="mx-methods"><legend>Methods</legend><div id="mx-methods"></div></fieldset>
+    <div class="mx-stage" id="mx-stage">
+      <canvas id="mx-canvas"></canvas>
+      <div id="mx-panes"></div>
+      <div class="mx-divider" id="mx-div" role="slider" tabindex="0" aria-label="Divider between the left and right maps"
+           aria-valuemin="2" aria-valuemax="98" aria-valuenow="50" hidden><div class="mx-handle"></div></div>
+      <div class="mx-status" id="mx-status">Loading…</div>
+    </div>
+    <div class="mx-legend" id="mx-legend"></div>
+    <p class="mx-help">Drag: rotate · Right-drag / Shift-drag: pan · Wheel: zoom (any panel moves all panels) ·
+      Legend (One view and Compare two maps): click a method to show its map (in Compare two maps: on the right), point
+      at it to bring its trajectory forward (the others dim) · Divider: drag, or arrow keys when focused ·
+      <i>partial output</i>: the method's output does not cover the whole sequence; its longest continuous part is shown
+      and aligned on its own. <i>no output</i>: no usable trajectory file for this sequence.</p>
+  </div>
+  <p class="mx-help">Thermal images and ground truth: MS2 dataset (U. Shin et al., “Deep Depth
+    Estimation From Thermal Image,” CVPR 2023). Sequence names give the route and the time of day; Residential and Route 1 /
+    Route 3 follow our sequence labels (place and route grouping; the GPS tracks could not confirm that
+    the Route 3 daytime sequence takes the same route as the other two); “Short route” is our name for the two short
+    sequences.</p>
+  <noscript><p>The map explorer needs JavaScript; its data are the files under <code>data/</code>.</p></noscript>
+</section>
+</body>
+</html>
