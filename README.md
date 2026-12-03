@@ -1,7 +1,7 @@
 # SLAM Interactive Demo
 
 Interactive point-cloud maps and trajectories of monocular thermal SLAM methods on the MS2 evaluation sequences.
-Open the page at the GitHub Pages address of this repository.
+**Live demo: <https://kiiiit00.github.io/SLAM-Interactive-Demo/>**
 
 - **One view**: all ticked trajectories with the ground truth over one method's map (thermal-image gray).
 - **Compare two maps**: two methods' maps left and right of a draggable divider.
